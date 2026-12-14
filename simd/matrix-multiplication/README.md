@@ -211,7 +211,7 @@ vecTmult_NeonPar2        :  15.63 cycles, avg  15.90 cycles,  126.531 MOPS
 
 ### Benchmark - Graviton2 :
 
-Server aarch64.
+Server aarch64, 2021.
 
 ```
 matmult_ref              :  37.84 cycles, avg  38.37 cycles,   65.017 MOPS
@@ -229,7 +229,7 @@ vecTmult_NeonPar2        :   4.81 cycles, avg   4.93 cycles,  507.268 MOPS
 
 ### Benchmark - Graviton3 :
 
-Server aarch64.  Performance less stable, not sure whether because of competing threads in cloud environments or overheating.
+Server aarch64, 2023  Performance less stable, not sure whether because of competing threads in cloud environments or overheating.
 
 ```
 matmult_ref              :  21.97 cycles, avg  22.67 cycles,  110.261 MOPS
@@ -250,7 +250,7 @@ vecTmult_NeonPar2        :   2.59 cycles, avg   2.92 cycles,  855.339 MOPS
 
 ### Benchmark - Graviton4
 
-Server aarch64.
+Server aarch64, 2025
 
 ```
 matmult_ref              :  23.24 cycles, avg  23.68 cycles,  118.231 MOPS
@@ -268,6 +268,59 @@ vecmult_Sve              :   0.26 cycles, avg   0.37 cycles, 7666.489 MOPS
 vecTmult_ref             :   4.70 cycles, avg   4.81 cycles,  582.087 MOPS
 vecTmult_Neon            :   2.31 cycles, avg   2.65 cycles, 1055.110 MOPS
 vecTmult_NeonPar2        :   2.14 cycles, avg   2.58 cycles, 1087.370 MOPS
+```
+
+### Benchmark - Intel 2025
+
+Server x86_64, 2025, Intel(R) Xeon(R) 6975P-C, 3900 MHz
+
+```
+matmult_ref              :  11.43 cycles, avg  12.60 cycles,  309.523 MOPS
+matmult_novec            :  38.09 cycles, avg  39.26 cycles,   99.331 MOPS
+matmult_Fpu87            :  87.60 cycles, avg  90.95 cycles,   42.881 MOPS
+matmult_Sse              :   9.52 cycles, avg  11.01 cycles,  354.357 MOPS
+matmult_Avx4Mem          :  10.47 cycles, avg  11.43 cycles,  341.220 MOPS
+matmult_Avx8             :   7.62 cycles, avg   8.72 cycles,  446.995 MOPS
+matmult_Fma              :   9.52 cycles, avg  11.03 cycles,  352.909 MOPS
+matmult_FmaExp           :   9.52 cycles, avg  11.11 cycles,  351.030 MOPS
+matmult_Fma256Exp        :   7.62 cycles, avg   8.69 cycles,  448.981 MOPS
+matmult_Fma256Pre        :   7.62 cycles, avg   8.68 cycles,  449.181 MOPS
+matmult_Avx512           :   5.71 cycles, avg   7.31 cycles,  533.227 MOPS
+vecmult_ref              :   2.26 cycles, avg   2.33 cycles, 1672.314 MOPS
+vecmult_novec            :   7.97 cycles, avg   8.23 cycles,  474.079 MOPS
+vecmult_Fpu87            :  16.42 cycles, avg  16.93 cycles,  230.271 MOPS
+vecmult_Sse              :   2.26 cycles, avg   2.45 cycles, 1589.605 MOPS
+vecmult_SsePar2          :   2.02 cycles, avg   2.24 cycles, 1741.857 MOPS
+vecmult_FmaExp           :   2.26 cycles, avg   2.58 cycles, 1509.538 MOPS
+vecmult_Fma256Exp        :   1.90 cycles, avg   2.08 cycles, 1870.764 MOPS
+vecmult_Avx512           :   1.19 cycles, avg   1.43 cycles, 2730.274 MOPS
+vecTmult_ref             :   2.26 cycles, avg   2.34 cycles, 1666.719 MOPS
+vecTmult_SseSingles      :   5.95 cycles, avg   6.15 cycles,  633.794 MOPS
+vecTmult_Avx256Singles   :   5.00 cycles, avg   5.11 cycles,  763.019 MOPS
+vecTmult_TransFma256     :   2.74 cycles, avg   2.84 cycles, 1374.303 MOPS
+vecTmult_Avx512Singles   :   6.55 cycles, avg   6.94 cycles,  562.212 MOPS
+```
+
+### Benchmark - Graviton5
+
+Server aarch64, 2026
+
+```
+matmult_ref              :  13.67 cycles, avg  14.68 cycles,  190.688 MOPS
+matmult_novec            :  21.88 cycles, avg  22.51 cycles,  124.385 MOPS
+matmult_Neon             :   5.47 cycles, avg   6.10 cycles,  458.864 MOPS
+matmult_NeonPar2         :   5.47 cycles, avg   6.11 cycles,  458.386 MOPS
+matmult_NeonPar4         :   5.47 cycles, avg   6.17 cycles,  453.449 MOPS
+matmult_SveRows          :   5.47 cycles, avg   7.36 cycles,  380.332 MOPS
+matmult_SveSingle        :   3.42 cycles, avg   4.06 cycles,  689.050 MOPS
+vecmult_ref              :   2.73 cycles, avg   2.82 cycles,  992.797 MOPS
+vecmult_novec            :   4.79 cycles, avg   4.85 cycles,  577.566 MOPS
+vecmult_Neon             :   1.28 cycles, avg   1.64 cycles, 1712.362 MOPS
+vecmult_NeonPar2         :   1.37 cycles, avg   1.52 cycles, 1838.264 MOPS
+vecmult_Sve              :   0.17 cycles, avg   0.28 cycles, 9940.608 MOPS
+vecTmult_ref             :   2.73 cycles, avg   2.84 cycles,  984.134 MOPS
+vecTmult_Neon            :   1.88 cycles, avg   2.08 cycles, 1347.453 MOPS
+vecTmult_NeonPar2        :   1.88 cycles, avg   1.97 cycles, 1423.605 MOPS
 ```
 
 ### Benchmark - Apple M1 Pro @ 3.228GHz

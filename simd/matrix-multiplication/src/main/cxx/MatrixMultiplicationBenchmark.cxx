@@ -815,21 +815,44 @@ long readTicks()
 #endif
 	if (cpuFrequency == 0) {
 #ifdef __linux__
-		try {
-			std::ifstream cpuInfoFd("/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq");
-			const std::regex keyValueRegex("^(\\d+(?:\\.\\d*)?)$");
-			for (std::string line; getline(cpuInfoFd, line); ) {
-				std::smatch match;
-				if (std::regex_match(line, match, keyValueRegex)) {
-					cpuFrequency = (uint64_t)(stod(match[1], NULL)*1000);
-					break;
+		if (cpuFrequency == 0) {
+			try {
+				std::ifstream cpuInfoFd("/sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq");
+				cpuInfoFd.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+				const std::regex keyValueRegex("^(\\d+(?:\\.\\d*)?)$");
+				for (std::string line; getline(cpuInfoFd, line); ) {
+					std::smatch match;
+					if (std::regex_match(line, match, keyValueRegex)) {
+						cpuFrequency = (uint64_t)(stod(match[1], NULL)*1000);
+						break;
+					}
 				}
 			}
+			catch (...) {
+				fprintf(stderr, "Failed to read /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq\n");
+			}
 		}
-		catch (...) {
-			fprintf(stderr, "Failed to read /sys/devices/system/cpu/cpu0/cpufreq/cpuinfo_max_freq\n");
+#endif
+#if (defined __linux__) || (defined __CYGWIN__)
+		if (cpuFrequency == 0) {
+			try {
+				std::ifstream cpuInfoFd("/proc/cpuinfo");
+				cpuInfoFd.exceptions(std::ifstream::failbit | std::ifstream::badbit);
+				const std::regex keyValueRegex("^cpu MHz\\s*:\\s*(\\d+(?:\\.\\d*)?)$");
+				for (std::string line; getline(cpuInfoFd, line); ) {
+					std::smatch match;
+					if (std::regex_match(line, match, keyValueRegex)) {
+						cpuFrequency = (uint64_t)(stod(match[1], NULL)*1000000);
+						break;
+					}
+				}
+			}
+			catch (...) {
+				fprintf(stderr, "Failed to read /proc/cpuinfo\n");
+			}
 		}
-#elif __APPLE__
+#endif
+#ifdef __APPLE__
 
 		if (cpuFrequency == 0) {
 			FILE *sysctlFd = popen("sysctl hw.cpufrequency", "r");
